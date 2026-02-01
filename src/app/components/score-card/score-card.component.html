@@ -1,0 +1,55 @@
+<div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl p-8 text-white mb-6">
+  <div class="text-center mb-8">
+    <div class="inline-flex flex-col items-center justify-center w-[120px] h-[120px] rounded-full bg-white/20 backdrop-blur-sm border-[3px] border-white/30"
+         [class.border-green-500]="getScoreColor(result().score) === 'high'"
+         [class.border-yellow-400]="getScoreColor(result().score) === 'medium'"
+         [class.border-red-500]="getScoreColor(result().score) === 'low'">
+      <span class="text-5xl font-bold leading-none">{{ result().score }}</span>
+      <span class="text-sm opacity-90 mt-1">{{ getScoreLabel(result().score) }}</span>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-5">
+    <div class="flex items-center gap-4">
+      <div class="min-w-[120px] font-medium text-sm">Readability</div>
+      <div class="flex-1 h-2 bg-white/20 rounded overflow-hidden">
+        <div 
+          class="h-full rounded transition-all duration-500" 
+          [style.width.%]="result().readability"
+          [class.bg-green-500]="getScoreColor(result().readability) === 'high'"
+          [class.bg-yellow-400]="getScoreColor(result().readability) === 'medium'"
+          [class.bg-red-500]="getScoreColor(result().readability) === 'low'">
+        </div>
+      </div>
+      <div class="min-w-[50px] text-right font-semibold text-sm">{{ result().readability }}%</div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="min-w-[120px] font-medium text-sm">Structure</div>
+      <div class="flex-1 h-2 bg-white/20 rounded overflow-hidden">
+        <div 
+          class="h-full rounded transition-all duration-500" 
+          [style.width.%]="result().structure"
+          [class.bg-green-500]="getScoreColor(result().structure) === 'high'"
+          [class.bg-yellow-400]="getScoreColor(result().structure) === 'medium'"
+          [class.bg-red-500]="getScoreColor(result().structure) === 'low'">
+        </div>
+      </div>
+      <div class="min-w-[50px] text-right font-semibold text-sm">{{ result().structure }}%</div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="min-w-[120px] font-medium text-sm">Maintainability</div>
+      <div class="flex-1 h-2 bg-white/20 rounded overflow-hidden">
+        <div 
+          class="h-full rounded transition-all duration-500" 
+          [style.width.%]="result().maintainability"
+          [class.bg-green-500]="getScoreColor(result().maintainability) === 'high'"
+          [class.bg-yellow-400]="getScoreColor(result().maintainability) === 'medium'"
+          [class.bg-red-500]="getScoreColor(result().maintainability) === 'low'">
+        </div>
+      </div>
+      <div class="min-w-[50px] text-right font-semibold text-sm">{{ result().maintainability }}%</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<div class="p-4 rounded-lg border-l-4 bg-gray-50 transition-all hover:translate-x-1 hover:shadow-md"
+     [class.border-red-500]="issue().type === 'error'"
+     [class.bg-red-50]="issue().type === 'error'"
+     [class.border-yellow-400]="issue().type === 'warning'"
+     [class.bg-yellow-50]="issue().type === 'warning'"
+     [class.border-cyan-500]="issue().type === 'info'"
+     [class.bg-cyan-50]="issue().type === 'info'">
+  <div class="flex flex-col gap-2">
+    <div class="font-medium text-gray-900 leading-relaxed">{{ issue().message }}</div>
+    <div class="text-sm text-gray-600" *ngIf="issue().line">
+      <span class="bg-gray-200 px-2 py-0.5 rounded font-mono">Line {{ issue().line }}</span>
+    </div>
+    <div class="text-sm text-gray-700 mt-1.5 pt-2 border-t border-black/10" *ngIf="issue().suggestion">
+      <strong class="text-gray-900">Suggestion:</strong> {{ issue().suggestion }}
+    </div>
+  </div>
+</div>
